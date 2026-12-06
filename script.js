@@ -539,3 +539,208 @@ if ("serviceWorker" in navigator) {
         .register("./sw.js")
         .catch(error => console.error(error));
 }
+// V1.1 영역별 기본 일정 저장
+
+const TEMPLATE_KEY = "DailySystem_templates_v1";
+
+let templates = {};
+
+try {
+    templates = JSON.parse(
+        localStorage.getItem(TEMPLATE_KEY) || "{}"
+    ) || {};
+} catch {
+    templates = {};
+}
+
+function cloneData(data) {
+    return JSON.parse(JSON.stringify(data));
+}
+
+const originalDefaultDay = defaultDay;
+
+defaultDay = function () {
+    const day = originalDefaultDay();
+
+    groups.forEach(group => {
+        if (Array.isArray(templates[group])) {
+            day[group] = cloneData(templates[group]);
+        }
+    });
+
+    return day;
+};
+
+function saveTemplate(group) {
+    const today = dateString(new Date());
+    const source = cloneData(getDay()[group]);
+
+    const labels = {
+        opening: "OPENING",
+        working: "WORKING",
+        ending: "ENDING"
+    };
+
+    if (!confirm(
+        labels[group] +
+        " 기본 일정을 저장할까요?\n\n" +
+        "오늘과 이후 날짜의 해당 영역이 변경됩니다.\n" +
+        "이미 편집한 미래 일정도 변경됩니다.\n" +
+        "과거 일정과 다른 영역은 유지됩니다."
+    )) return;
+
+    const newTemplates = cloneData(templates);
+    const newDatabase = cloneData(database);
+
+    newTemplates[group] = source;
+
+    if (!newDatabase[today]) {
+        newDatabase[today] = defaultDay();
+    }
+
+    Object.keys(newDatabase).forEach(date => {
+        if (date >= today) {
+            newDatabase[date][group] =
+                cloneData(source);
+        }
+    });
+
+    try {
+        localStorage.setItem(
+            TEMPLATE_KEY,
+            JSON.stringify(newTemplates)
+        );
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(newDatabase)
+        );
+
+        templates = newTemplates;
+        database = newDatabase;
+
+        render();
+        save();
+
+        alert(labels[group] + " 기본 일정 저장 완료");
+
+    } catch {
+        alert("저장 오류가 발생했습니다. 기록을 확인하세요.");
+    }
+}
+
+groups.forEach(group => {
+    const list = document.getElementById(group);
+    const heading = list.parentElement.querySelector("h2");
+
+    const button = makeButton(
+        "기본 저장",
+        () => saveTemplate(group)
+    );
+
+    button.className = "template-save";
+
+    heading.classList.add("section-heading");
+    heading.append(button);
+});
+
+// 기본 일정도 백업에 포함
+document.getElementById("exportData").onclick = () => {
+    const data = {
+        version: 2,
+        schedules: database,
+        templates: templates
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(data, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "DailySystem-backup-v2.json";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+// 기존 백업 복원 기능과 호환
+const importInput = document.getElementById("importFile");
+const originalImport = importInput.onchange;
+
+importInput.onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+        const data = JSON.parse(await file.text());
+
+        if (data.version !== 2) {
+            return originalImport(event);
+        }
+
+        const validItem = item =>
+            item &&
+            typeof item.name === "string" &&
+            Object.hasOwn(categories, item.category) &&
+            Number.isInteger(item.blocks) &&
+            item.blocks >= 1 && item.blocks <= 48;
+
+        const validTime = value =>
+            /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+
+        const valid = data.schedules &&
+            data.templates &&
+            typeof data.schedules === "object" &&
+            typeof data.templates === "object" &&
+            !Array.isArray(data.schedules) &&
+            !Array.isArray(data.templates) &&
+            Object.entries(data.schedules).every(
+                ([date, day]) =>
+                    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+                    day &&
+                    validTime(day.wake) &&
+                    validTime(day.sleep) &&
+                    groups.every(group =>
+                        Array.isArray(day[group]) &&
+                        day[group].every(validItem)
+                    )
+            ) &&
+            Object.entries(data.templates).every(
+                ([group, items]) =>
+                    groups.includes(group) &&
+                    Array.isArray(items) &&
+                    items.every(validItem)
+            );
+
+        if (!valid) throw new Error("잘못된 백업");
+
+        if (!confirm("일정과 기본 설정을 모두 복원할까요?")) {
+            return;
+        }
+
+        localStorage.setItem(
+            TEMPLATE_KEY,
+            JSON.stringify(data.templates)
+        );
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(data.schedules)
+        );
+
+        database = data.schedules;
+        templates = data.templates;
+
+        render();
+        save();
+
+    } catch {
+        alert("백업 복원에 실패했습니다.");
+    } finally {
+        event.target.value = "";
+    }
+};

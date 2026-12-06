@@ -258,3 +258,22 @@ input[type="range"] {
         min-height: 44px;
     }
 }
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.template-save {
+    min-width: 0;
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #dbe0e7;
+    border-radius: 6px;
+}
