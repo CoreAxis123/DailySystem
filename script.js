@@ -744,3 +744,90 @@ importInput.onchange = async event => {
         event.target.value = "";
     }
 };
+
+// V1.2 자동 및 수동 갱신
+
+const APP_VERSION = "1.2";
+
+const updateBar = document.createElement("div");
+updateBar.className = "update-bar";
+
+const versionLabel = document.createElement("span");
+versionLabel.textContent = "V" + APP_VERSION;
+
+const updateButton = document.createElement("button");
+updateButton.textContent = "↻ 갱신";
+updateButton.className = "update-button";
+
+updateBar.append(versionLabel, updateButton);
+document.querySelector("header").prepend(updateBar);
+
+let updateRegistration = null;
+let reloading = false;
+let hadController = Boolean(
+    navigator.serviceWorker?.controller
+);
+
+if ("serviceWorker" in navigator) {
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+            if (!hadController) {
+                hadController = true;
+                return;
+            }
+
+            if (reloading) return;
+
+            reloading = true;
+            location.reload();
+        }
+    );
+
+    navigator.serviceWorker.register("./sw.js", {
+        updateViaCache: "none"
+    }).then(registration => {
+
+        updateRegistration = registration;
+
+        return registration.update();
+
+    }).catch(error => {
+        console.error("업데이트 확인 실패", error);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (
+            document.visibilityState === "visible" &&
+            navigator.onLine &&
+            updateRegistration
+        ) {
+            updateRegistration.update().catch(console.error);
+        }
+    });
+}
+
+updateButton.onclick = async () => {
+
+    if (!navigator.onLine) {
+        alert("인터넷에 연결한 후 갱신하세요.");
+        return;
+    }
+
+    updateButton.disabled = true;
+    updateButton.textContent = "확인 중...";
+
+    try {
+        if (updateRegistration) {
+            await updateRegistration.update();
+        }
+
+        location.reload();
+
+    } catch {
+        alert("갱신에 실패했습니다.");
+        updateButton.disabled = false;
+        updateButton.textContent = "↻ 갱신";
+    }
+};
