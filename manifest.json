@@ -1,0 +1,22 @@
+
+{
+    "id": "./",
+    "name": "DailySystem",
+    "short_name": "DailySystem",
+    "description": "개인 하루 일정 운영 시스템",
+    "lang": "ko",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f4f5f7",
+    "theme_color": "#f4f5f7",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

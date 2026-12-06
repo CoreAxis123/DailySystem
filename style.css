@@ -1,0 +1,260 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: #f4f5f7;
+    color: #1e293b;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 18px;
+    padding-bottom: 50px;
+}
+
+h1 {
+    margin-bottom: 4px;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+header small {
+    color: #64748b;
+}
+
+h2 {
+    font-size: 14px;
+    color: #64748b;
+    letter-spacing: 2px;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    min-width: 36px;
+    min-height: 40px;
+    border: 1px solid #dbe0e7;
+    border-radius: 8px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    background: #e2e8f0;
+}
+
+button:disabled {
+    opacity: 0.3;
+}
+
+input, select {
+    font-size: 16px;
+    padding: 9px;
+    border: 1px solid #dbe0e7;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+}
+
+.date-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#date {
+    flex: 1;
+    min-width: 0;
+}
+
+#dateTabs {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+#dateTabs button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.selected {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+#summary {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    margin-top: 12px;
+}
+
+#summary label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 6px 4px 0;
+    font-size: 13px;
+}
+
+#summary p {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+#saveStatus {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+section {
+    background: white;
+    padding: 14px;
+    border-radius: 14px;
+    margin: 16px 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    padding: 12px;
+    margin: 8px 0;
+    background: #f4f5f7;
+    border-radius: 9px;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #d1d5db;
+}
+
+.activity-header {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.activity-name {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 2px;
+    border: none;
+    background: transparent;
+    font-weight: bold;
+}
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.activity-meta select {
+    font-size: 13px;
+    padding: 5px;
+}
+
+.schedule {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.time-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+input[type="range"] {
+    flex: 1;
+    min-width: 30px;
+    width: 0;
+    padding: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.duration {
+    min-width: 64px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.blocks {
+    display: flex;
+    width: 100%;
+    gap: 3px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.time-block {
+    flex-shrink: 0;
+    width: 14px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.add {
+    width: 100%;
+    margin-top: 8px;
+    border-style: dashed;
+    background: #f8fafc;
+    color: #2563eb;
+}
+
+.delete {
+    color: #dc2626;
+}
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.bottom button {
+    padding: 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+        padding-bottom: 40px;
+    }
+
+    section {
+        padding: 10px;
+    }
+
+    li {
+        padding: 9px;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}

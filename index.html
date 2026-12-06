@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f5f7">
+    <title>DailySystem</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
+<body>
+
+    <header>
+        <h1>DailySystem</h1>
+        <small>개인 하루 운영 시스템</small>
+    </header>
+
+    <div class="date-control">
+        <button id="prevDate">◀</button>
+        <input type="date" id="date">
+        <button id="nextDate">▶</button>
+        <button id="todayBtn">오늘</button>
+    </div>
+
+    <div id="dateTabs"></div>
+
+    <div id="summary">
+        <label>
+            기상
+            <input type="time" id="wakeTime" value="07:00">
+        </label>
+
+        <label>
+            취침 한계
+            <input type="time" id="sleepTime" value="00:00">
+        </label>
+
+        <p id="totalTime"></p>
+        <p id="endTime"></p>
+        <p id="remainingTime"></p>
+        <div id="saveStatus"></div>
+    </div>
+
+    <section>
+        <h2>OPENING</h2>
+        <ul id="opening"></ul>
+        <button class="add" data-group="opening">＋ 활동 추가</button>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>WORKING</h2>
+        <ul id="working"></ul>
+        <button class="add" data-group="working">＋ 활동 추가</button>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>ENDING</h2>
+        <ul id="ending"></ul>
+        <button class="add" data-group="ending">＋ 활동 추가</button>
+    </section>
+
+    <div class="bottom">
+        <button id="copyYesterday">어제 일정 불러오기</button>
+        <button id="copySchedule">일정 복사</button>
+        <button id="resetDay">기본 일정으로 초기화</button>
+        <button id="exportData">전체 기록 백업</button>
+        <button id="importData">백업 복원</button>
+        <input type="file" id="importFile" accept=".json" hidden>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
